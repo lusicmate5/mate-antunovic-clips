@@ -175,7 +175,7 @@ header p{margin:0;font-weight:600}
     <div><dt>Monza U19, 2023/24</dt><dd>26 games, 10 goals</dd></div>
     <div><dt>Born</dt><dd>3 March 2004</dd></div>
   </dl>
-  <p><strong>Clips selected by Mate Lušić.</strong> These are selected moments, not full matches. They show how he plays at his best, so judge his consistency on full games. All footage plays from YouTube and belongs to its owners.</p>
+  <p><strong>Clips selected by Mate Lušić.</strong> These are selected moments, not full matches. They show how he plays at his best, so judge his consistency on full games. All footage plays from YouTube and belongs to its owners. YouTube may show an advert before a clip.</p>
 </div></section>
 </main>
 <script>
@@ -217,7 +217,7 @@ function start(i){if(!ready)return;clear();phase='card';p.pauseVideo();part=0;la
 function step(d){const n=order.indexOf(cur)+d;if(n<0)return start(order[0]);if(n>=order.length)return end();start(order[n])}
 function end(){clear();phase='idle';p.pauseVideo();C[cur].fill.style.width='100%';card('End of clips',order.length===C.length?'That was all ten clips':'Those were his six goals','Choose any clip below to see it again.','Play again');$('play').textContent='Play'}
 function toggle(){if(!ready)return;if(phase==='idle')return start(order.includes(cur)&&$('c1').textContent!=='End of clips'?cur:order[0]);if(phase!=='play')return;p.getPlayerState()===2?p.playVideo():p.pauseVideo()}
-setInterval(()=>{if(phase!=='play'||p.getVideoData?.()?.video_id!==C[cur].v)return;const c=C[cur],[a,b]=c.s[part],t=p.getCurrentTime();
+setInterval(()=>{if(phase!=='play'||p.getPlayerState()!==1||p.getVideoData?.()?.video_id!==C[cur].v)return;const c=C[cur],[a,b]=c.s[part],t=p.getCurrentTime();
  let done=0;for(let j=0;j<part;j++)done+=c.s[j][1]-c.s[j][0];c.fill.style.width=Math.max(0,Math.min(100,(done+t-a)/c.len*100))+'%';
  if(t>=b&&t<b+3){if(part<c.s.length-1){part++;p.seekTo(c.s[part][0],true)}else step(1)}},120);
 function filter(g){order=C.map((_,i)=>i).filter(i=>!g||C[i].goal);$('all').setAttribute('aria-pressed',!g);$('goals').setAttribute('aria-pressed',g);
