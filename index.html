@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mate Antunović: scouting clips</title>
+<meta name="description" content="Ten short clips of striker Mate Antunović, grouped by what they show.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{--y:#ffdf1b;--ink:#14140f;--mid:#5b5a50;--line:#dcdacb;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Archivo,"Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #1457d9;outline-offset:2px}
+.in{width:min(100% - 32px,1160px);margin-inline:auto}
+.top{background:linear-gradient(var(--y) 0 calc(100% - 210px),var(--paper) 0)}
+header{padding:26px 0 18px;display:flex;flex-wrap:wrap;gap:6px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1;font-weight:800;margin:0;letter-spacing:-.02em}
+header p{margin:0;font-weight:600}
+.player{width:min(100%,calc(66vh*16/9));min-width:min(100%,560px);margin-inline:auto}
+.stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:8px}
+.stage:fullscreen{border-radius:0}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.card{position:absolute;inset:0;z-index:2;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6%;overflow:auto}
+.card small{color:var(--y);font-size:clamp(14px,1.8vw,19px);font-weight:600}
+.card strong{font-size:clamp(23px,4.6vw,50px);line-height:1.08;margin:.2em 0 .3em}
+.card span{font-size:clamp(15px,2vw,21px);color:#dad8ca;max-width:32em}
+.go{margin-top:clamp(12px,3%,26px);background:var(--y);color:var(--ink);border:0;border-radius:6px;font-weight:800;font-size:clamp(16px,2vw,20px);padding:12px 26px;min-height:48px}
+.go:hover{background:#fff}
+.bar{display:flex;gap:4px;margin-top:4px}
+.bar button{flex:1;height:34px;padding:0;border:0;background:none;display:flex;align-items:center}
+.bar i{display:block;width:100%;height:7px;border-radius:4px;background:#cfccb9;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--ink)}
+.bar button:hover i{height:11px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button,.pick button{min-height:46px;padding:8px 18px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);font-weight:600}
+.ctl button:hover,.pick button:hover{background:#f2f0e2}
+.ctl #play{background:var(--ink);color:#fff;min-width:104px}
+.ctl button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--y)}
+.push{margin-left:auto}
+.now{padding:20px 0 4px;min-height:128px}
+.now h2{font-size:clamp(21px,2.6vw,28px);line-height:1.2;margin:0}
+.now p{margin:4px 0 0;max-width:44em}
+.now .m{color:var(--mid)}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+.links a,.links button{background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.clips{padding:34px 0 10px}
+.pick{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.pick h2,.facts h2{font-size:clamp(25px,3vw,34px);font-weight:800;line-height:1.1;margin:0}
+.pick div{display:flex;gap:8px}
+#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 24px;margin-top:22px}
+#groups h3{margin:0;font-size:20px;line-height:1.25}
+#groups p{margin:2px 0 10px;color:var(--mid);font-size:16px}
+#groups ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+#groups li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 8px;min-height:48px;line-height:1.3;font-weight:600}
+#groups li button:hover{background:#f2f0e2}
+#groups li button[aria-current=true]{background:var(--y)}
+#groups small{display:block;font-size:15px;font-weight:400;color:var(--mid)}
+#groups [aria-current=true] small{color:var(--ink)}
+.fit{background:var(--ink);color:#fff;padding:40px 0 46px}
+.fit h2{font-size:clamp(27px,3.6vw,42px);font-weight:800;line-height:1.08;margin:0}
+.fit .lead{max-width:44em;color:#dad8ca;margin:10px 0 24px}
+.fit h3{font-size:clamp(21px,2.4vw,27px);line-height:1.2;margin:0}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px}
+.sum label{display:block;margin-top:18px;font-weight:600}.sum label output{float:right}
+.sum input{display:block;width:100%;height:36px;accent-color:var(--y);margin:0}
+.sum p{color:#dad8ca;margin:8px 0 0}.sum p b{color:#fff}
+.row{display:grid;grid-template-columns:9.6em minmax(0,1fr) 2.4em;gap:10px;align-items:center;min-height:44px}
+.row i{display:block;height:20px;border-radius:3px;background:#8d8b7b;min-width:2px}.row.me i{background:var(--y)}.row.me{font-weight:800}.row span:last-child{text-align:right;font-weight:600}
+.fit .src{font-size:15px;color:#b5b3a3;margin:26px 0 0;max-width:60em}
+.duel{background:var(--y);padding:42px 0 0}
+.duel h2{font-size:clamp(30px,5vw,56px);font-weight:800;line-height:1;letter-spacing:-.02em;margin:0}
+.duel .when{font-weight:600;margin:8px 0 0}
+.duel .lead{max-width:42em;margin:18px 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 44px;margin:20px 0 30px}
+.nums div{line-height:1.2}.nums b{display:block;font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1}
+.duel{padding-bottom:0;margin-top:44px}.duel .src{padding-bottom:42px}
+.tac{background:var(--ink);color:#fff;padding:34px 0 44px}
+.tac h3{font-size:clamp(23px,2.9vw,34px);line-height:1.12;font-weight:800;margin:0;max-width:26em;text-wrap:balance}
+.tac button{min-height:48px;padding:9px 16px;border:2px solid #6b6a5c;border-radius:6px;background:none;color:#fff;font-weight:600;line-height:1.25;text-align:left}
+.tac button:hover{border-color:#fff}.tac button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:22px 0 26px}.tabs small{display:block;font-size:15px;font-weight:400}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tac svg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#26301f}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:10px 0 0;padding:0;list-style:none;font-size:15px;color:#dad8ca}.key i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid p{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;padding:20px;color:#dad8ca}
+.cap{margin:10px 0 0;font-size:15px;color:#dad8ca}
+.say{margin-top:26px;align-items:start}.say h4{font-size:19px;margin:0 0 4px}.say p{margin:0;color:#dad8ca}
+.plan{padding:36px 0 0}.plan h3{font-size:clamp(23px,2.9vw,34px);line-height:1.12;margin:0 0 14px}
+.plan dl{margin:0;border-top:2px solid var(--ink)}.plan dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.6fr);gap:4px 28px;padding:14px 0;border-bottom:1px solid var(--ink)}
+.plan dt{font-weight:800;font-size:19px}.plan dd{margin:0}
+@media(max-width:760px){.two,.plan dl>div,.tabs{grid-template-columns:minmax(0,1fr)}}
+.duel .src{font-size:15px;margin:28px 0 0;max-width:60em}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,auto)}}
+@media(max-width:760px){.sum{grid-template-columns:minmax(0,1fr)}}
+.facts{margin-top:0;background:#f5f3e6;padding:38px 0 44px}
+.facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 28px;margin:22px 0 0}
+.facts dt{color:var(--mid);font-size:16px}
+.facts dd{margin:0;font-weight:800;font-size:23px;line-height:1.2}
+.facts dd span{display:block;font-weight:400;font-size:16px;margin-top:3px}
+.facts .in>p{margin:26px 0 0;max-width:46em;color:var(--mid)}
+@media(max-width:620px){.top{background:linear-gradient(var(--y) 0 190px,var(--paper) 0)}header{padding-top:18px}.ctl button{padding:8px 10px;flex:1 0 auto;min-width:min-content}.ctl #play{min-width:84px}.push{margin-left:0}.card{padding:14px 18px}.card span{display:none}.bar{gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="in">
+  <header><h1>Mate Antunović</h1><p>Striker, 22. NK Lokomotiva Zagreb. Contract to June 2027. <br><a href="#oulu">A tactical look at KuPS v AC Oulu</a></p></header>
+  <div class="player">
+    <div class="stage" id="stage"><div id="yt"></div>
+      <div class="card start" id="card"><small id="c1"></small><strong id="c2"></strong><span id="c3"></span><button class="go" id="go" disabled>Loading</button></div>
+    </div>
+    <div class="bar" id="bar" role="group" aria-label="Jump to a clip"></div>
+    <div class="ctl">
+      <button id="play">Play</button><button id="prev">Previous</button><button id="next">Next</button><button id="again">Replay</button>
+      <button id="slow" class="push" aria-pressed="false">Half speed</button><button id="mute" aria-pressed="false">Mute</button><button id="full">Full screen</button>
+    </div>
+    <div class="now"><div aria-live="polite"><h2 id="t"></h2><p id="n"></p><p class="m" id="m"></p></div>
+      <div class="links"><a id="src" target="_blank" rel="noopener">Watch the source video</a><button id="copy">Copy link to this clip</button></div></div>
+  </div>
+</div></div>
+<section class="clips in">
+  <div class="pick"><h2>What the clips show</h2><div role="group" aria-label="Choose clips"><button id="all" aria-pressed="true">All 10 clips</button><button id="goals" aria-pressed="false">6 goals only</button></div></div>
+  <div id="groups"></div>
+</section>
+<section class="duel" id="oulu"><div class="in">
+  <h2>KuPS v AC Oulu</h2>
+  <p class="when">Monday 19 July 2027, 19:00, Väre Areena. The first league game after his contract ends.</p>
+  <p class="lead">Oulu beat KuPS 1–0 and 2–0 last autumn. KuPS had most of the ball in both games and missed a penalty in the first. This is what KuPS produced over the two games.</p>
+  <div class="nums"><div><b>36</b>shots</div><div><b>62</b>touches in the box</div><div><b>2.6</b>expected goals</div><div><b>0</b>goals</div></div>
+</div>
+<div class="tac"><div class="in">
+  <h3>KuPS had players in the box. In these two chances they waited for the ball.</h3>
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a chance"></div>
+  <div class="two">
+    <div><div class="sw"><button id="v0">Replay the board</button></div>
+      <svg id="pitch" viewBox="0 0 640 360" role="img" aria-labelledby="bd"></svg>
+      <ul class="key"><li><i style="background:#ffdf1b"></i>KuPS</li><li><i style="border:3px solid #a9c4ff"></i>Oulu</li><li><i style="background:#fff;width:9px;height:9px"></i>Ball</li></ul>
+      <p class="cap" id="bd"></p></div>
+    <div><div class="sw" role="group" aria-label="Choose a video"><button id="w0" aria-pressed="false">Watch KuPS</button><button id="w1" aria-pressed="false">Watch Antunović</button></div>
+      <div class="vid"><p id="vp">Watch the KuPS chance, then Antunović in a similar situation.</p><div id="yt2"></div></div>
+      <p class="cap" id="vc" aria-live="polite"></p></div>
+  </div>
+  <div class="two say" aria-live="polite"><div><h4>What I see</h4><p id="s0"></p></div><div><h4>What Antunović does</h4><p id="s1"></p></div></div>
+  <p class="cap" style="max-width:62em;margin-top:24px">Not every chance looked like this. In the 52nd minute of the home game a KuPS player ran early through the middle and got a shot. Nobody can know if Antunović would have scored from these chances. The clips show how he moves when the ball comes.</p>
+</div></div>
+<div class="in plan">
+  <h3>When I would bring him on</h3>
+  <dl>
+    <div><dt>Losing or level after 65 minutes</dt><dd><b>On for Aiki. Change to 4-4-2.</b></dd><dd>A second striker attacks the crosses and Moreno stays on. The risk is less width and more room for Oulu to counter.</dd></div>
+    <div><dt>Moreno is tired</dt><dd><b>On for Moreno. Keep the 4-2-3-1.</b></dd><dd>The shape stays the same. He has not yet shown in senior football that he can lead the line alone.</dd></div>
+    <div><dt>Winning</dt><dd><b>Keep him on the bench.</b></dd><dd>KuPS need the extra midfielder or winger more than a second striker.</dd></div>
+  </dl>
+  <p class="src">I worked from the official highlights of both games, not the full matches, so these are examples and not a complete picture. Player positions were measured from the video with the pitch lines and are close, not exact. Some players were out of shot. Match numbers: Rezultati.com, 8 October and 1 November 2026. Video: ACOTV. Fixture: <a href="https://www.suomifutis.com/veikkausliiga/" target="_blank" rel="noopener">Suomifutis</a>, may change.</p>
+</div></section>
+<section class="fit" id="fit"><div class="in">
+  <div class="sum"><div><h3>Could he replace the goals?</h3><p id="ans"></p>
+    <label>Minutes per game <output id="mo"></output><input id="mi" type="range" min="10" max="90" step="5" value="25"></label>
+    <label>Goals per 90 minutes <output id="go2"></output><input id="gi" type="range" min="0.05" max="0.8" step="0.01" value="0.19"></label></div>
+    <div><p style="margin:0 0 6px"><b>Goals over 30 games</b></p><div id="rows"></div></div></div>
+  <p class="src">His starting rate is 4 goals in about 1,896 senior league minutes in Croatia, including the second tier. Former KuPS strikers are shown by goals per game, because their minutes were not available. The numbers are not adjusted for league strength.</p>
+</div></section>
+<section class="facts"><div class="in">
+  <h2>His record so far</h2>
+  <dl>
+    <div><dt>Croatian top flight</dt><dd>36 games, 1 goal<span>About 1,120 minutes</span></dd></div>
+    <div><dt>Dugopolje, second tier, spring 2026</dt><dd>13 games, 3 goals<span>About 776 minutes</span></dd></div>
+    <div><dt>Monza U19, 2023/24</dt><dd>26 games, 10 goals</dd></div>
+    <div><dt>Born</dt><dd>3 March 2004</dd></div>
+  </dl>
+  <p><strong>Clips selected by Mate Lušić.</strong> These are selected moments, not full matches. They show how he plays at his best, so judge his consistency on full games. All footage plays from YouTube and belongs to its owners.</p>
+</div></section>
+</main>
+<script>
+{
+/* EDIT HERE. v: YouTube id. s: parts to play, [start, end] in seconds. */
+const COMP='9tNkd3hWZpA';
+const GROUPS=[
+ {t:'Attacks the cross',n:'Arrives in the box as the ball comes in.',c:[
+  {v:'gu1B3SFK4lE',s:[[234,254]],goal:1,t:'Header v Borussia Dortmund U19',m:'Hajduk, Youth League quarter-final, March 2023',n:'Heads in a cross from the flank, then two replays.'},
+  {v:'Az4q5goT_Fw',s:[[34,46],[63,76]],goal:1,t:'Goal v Karlovac',m:'Dugopolje, second tier, April 2026',n:'Follow his run into the box before the cross, then the replay.'},
+  {v:COMP,s:[[44,52]],t:'Far side of the box v Rudeš',m:'Dugopolje, second tier, 6th minute',n:'Look at his position before the delivery arrives.'},
+  {v:COMP,s:[[34.5,42.5]],t:'Header against the bar v Dinamo Zagreb',m:'Lokomotiva, top flight, 84th minute',n:'Look for how he finds space among the markers.'}]},
+ {t:'Runs in behind',n:'Gets away from his defender.',c:[
+  {v:'NdfRt1OxFpU',s:[[0,13]],goal:1,t:'Goal v Manchester City U19',m:'Hajduk, Youth League, February 2023',n:'Holds off the defender at full speed, then finishes.'},
+  {v:'kc8C7z-Bqoo',s:[[94,106],[118,133]],goal:1,t:'Goal v Sesvete',m:'Dugopolje, second tier, May 2026',n:'Breaks clear and beats the goalkeeper one on one, then replays.'},
+  {v:COMP,s:[[85,93]],t:'Run across the defence v Šibenik',m:'Varaždin, top flight, 10th minute',n:'Look at when he starts the run.'}]},
+ {t:'Finishes in the box',n:'Reacts first when the ball drops.',c:[
+  {v:'jGiNN31sht8',s:[[453,466],[483,491]],goal:1,t:'Equaliser v Šibenik, 90+1',m:'Varaždin, top flight, May 2025',n:'First to the rebound in added time, then the replay.'},
+  {v:'zg91Y00KR3k',s:[[53,69]],goal:1,t:'Goal v Hrvace',m:'Dugopolje, second tier, April 2026',n:'Finishes a quick attack through the middle.'}]},
+ {t:'Links the play',n:'Comes short, then joins the attack.',c:[
+  {v:COMP,s:[[173,191]],t:'Build-up v Slaven Belupo',m:'Lokomotiva, top flight, 88th minute',n:'Drops to receive, then follows the move into the box.'}]}
+];
+const $=i=>document.getElementById(i),C=GROUPS.flatMap(g=>g.c.map(c=>({...c,g:g.t})));
+C.forEach(c=>c.len=c.s.reduce((a,[x,y])=>a+y-x,0));
+let p,ready=false,order=C.map((_,i)=>i),cur=0,part=0,phase='idle',timers=[],slow=false,muted=false;
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),clear=()=>{timers.forEach(clearTimeout);timers=[]};
+
+let k=0;for(const g of GROUPS){const d=document.createElement('div'),h=document.createElement('h3'),q=document.createElement('p'),u=document.createElement('ul');h.textContent=g.t;q.textContent=g.n;d.append(h,q,u);
+ for(const c of g.c){const i=k++,l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.textContent=c.t;s.textContent=c.m;b.append(s);b.onclick=()=>{start(i);$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})};l.append(b);u.append(l);C[i].b=b;C[i].li=l}
+ g.el=d;$('groups').append(d)}
+C.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',c.t);b.title=c.t;b.innerHTML='<i><b></b></i>';b.onclick=()=>start(i);$('bar').append(b);c.seg=b;c.fill=b.querySelector('b')});
+
+function label(i){cur=i;const c=C[i];$('t').textContent=c.t;$('n').textContent=c.n;$('m').textContent=c.m;$('src').href=`https://www.youtube.com/watch?v=${c.v}&t=${c.s[0][0]}s`;
+ C.forEach((x,j)=>{x.b.setAttribute('aria-current',j===i);x.fill.style.width=order.indexOf(j)<order.indexOf(i)?'100%':'0'})}
+function card(a,b,c,btn){$('c1').textContent=a;$('c2').textContent=b;$('c3').textContent=c;$('go').hidden=!btn;if(btn)$('go').textContent=btn;$('card').classList.toggle('start',!!btn);$('card').hidden=false}
+function start(i){if(!ready)return;clear();phase='card';p.pauseVideo();part=0;label(i);const c=C[i];card(`${c.g}, ${order.indexOf(i)+1} of ${order.length}`,c.t,c.n);$('play').textContent='Pause';
+ history.replaceState(null,'','#clip-'+(i+1));
+ later(()=>{phase='load';p.loadVideoById({videoId:c.v,startSeconds:c.s[0][0]});later(()=>{if(phase==='load'){phase='play';$('card').hidden=true}},4000)},1700)}
+function step(d){const n=order.indexOf(cur)+d;if(n<0)return start(order[0]);if(n>=order.length)return end();start(order[n])}
+function end(){clear();phase='idle';p.pauseVideo();C[cur].fill.style.width='100%';card('End of clips',order.length===C.length?'That was all ten clips':'Those were his six goals','Choose any clip below to see it again.','Play again');$('play').textContent='Play'}
+function toggle(){if(!ready)return;if(phase==='idle')return start(order.includes(cur)&&$('c1').textContent!=='End of clips'?cur:order[0]);if(phase!=='play')return;p.getPlayerState()===2?p.playVideo():p.pauseVideo()}
+setInterval(()=>{if(phase!=='play'||p.getVideoData?.()?.video_id!==C[cur].v)return;const c=C[cur],[a,b]=c.s[part],t=p.getCurrentTime();
+ let done=0;for(let j=0;j<part;j++)done+=c.s[j][1]-c.s[j][0];c.fill.style.width=Math.max(0,Math.min(100,(done+t-a)/c.len*100))+'%';
+ if(t>=b&&t<b+3){if(part<c.s.length-1){part++;p.seekTo(c.s[part][0],true)}else step(1)}},120);
+function filter(g){order=C.map((_,i)=>i).filter(i=>!g||C[i].goal);$('all').setAttribute('aria-pressed',!g);$('goals').setAttribute('aria-pressed',g);
+ C.forEach((c,i)=>{c.li.hidden=c.seg.hidden=!order.includes(i)});GROUPS.forEach(x=>x.el.hidden=g&&!x.c.some(c=>c.goal));
+ if(phase==='idle'){label(order[0]);intro()}else if(!order.includes(cur))start(order[0]);else label(cur)}
+function intro(){const s=C.length===order.length;card(s?'Scouting clips':'Goals only',s?'Ten clips, three minutes':'Six goals, two minutes',s?'Grouped by what they show, starting with how he attacks crosses.':'Youth League, second tier and top flight.',ready?'Play all':'Loading')}
+window.onYouTubeIframeAPIReady=()=>{p=new YT.Player('yt',{width:'100%',height:'100%',videoId:C[0].v,playerVars:{controls:0,playsinline:1,rel:0,disablekb:1,fs:0},events:{
+ onReady:()=>{ready=true;$('go').disabled=false;const h=+(location.hash.match(/^#clip-(\d+)$/)||[])[1];if(C[h-1]){label(h-1);card(C[h-1].g,C[h-1].t,C[h-1].n,'Play this clip')}else intro()},
+ onStateChange:e=>{if(e.data===1&&phase==='load'){phase='play';p.setPlaybackRate(slow?.5:1);$('card').hidden=true}if(phase==='play'){if(e.data===1)$('play').textContent='Pause';if(e.data===2)$('play').textContent='Play';if(e.data===0)step(1)}},
+ onError:()=>{if(phase==='idle')return;clear();phase='card';card('This clip cannot play here',C[cur].t,'Use the source video link below. The next clip starts in a moment.');later(()=>step(1),5000)}}})};
+$('go').onclick=()=>start($('go').textContent==='Play this clip'?cur:order[0]);$('play').onclick=toggle;$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('again').onclick=()=>start(cur);
+$('all').onclick=()=>filter(false);$('goals').onclick=()=>filter(true);
+$('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow);if(ready)p.setPlaybackRate(slow?.5:1)};
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);if(ready)muted?p.mute():p.unMute()};
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen();
+$('copy').onclick=async()=>{const u=location.href.split('#')[0]+'#clip-'+(cur+1);try{await navigator.clipboard.writeText(u);$('copy').textContent='Link copied'}catch{$('copy').textContent=u}setTimeout(()=>$('copy').textContent='Copy link to this clip',2500)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();toggle()}});
+setTimeout(()=>{if(!ready)card('Video is blocked','YouTube did not load','Your network may block it. Each clip still has a source link below the player.')},12000);
+label(0);intro();
+
+/* Two KuPS chances v AC Oulu. Positions in metres: x from the attackers' left touchline, y from the goal line. */
+const NOV='7mAjbaMutWs',still=matchMedia('(prefers-reduced-motion:reduce)');
+const M=[
+ {b:'Cross from the left',w:'Away, 78th minute',v:NOV,s:[459,467.5],c:3,cs:[34.5,42.5],
+  k:[[5.8,17],[22.3,26.6],[12.5,10.5],[20.2,14],[32.5,23.8],[40.9,20.5],[30.6,8],[33.2,6.4]],r:[37.6,10.7],
+  o:[[12.6,14.9],[9.4,6.7],[23.5,18.7],[19.5,10.6],[31.9,18.9],[29.5,12.1],[27.2,7.9],[37,12.1],[33.1,7],[36.4,7.2],[32.4,2]],
+  ball:[[7,15.5],[31.8,8.6]],run:[[30.6,8],[31.8,8.6]],
+  d0:'The moment the cross comes in. KuPS get a header from about nine metres.',
+  a:'Three KuPS forwards wait between six and eleven metres out, with Oulu defenders around them. KuPS win the header after only a short movement, and it is not a goal.',
+  z:'Against Dinamo the cross also comes from the left, after a short corner. He wins the header among the defenders and hits the crossbar in the 84th minute. Lokomotiva were losing 3–2 and Dinamo had ten men.'},
+ {b:'Rebound',w:'Away, 66th minute',v:NOV,s:[336,343],c:7,cs:[483,491],
+  k:[[30.5,12.6]],r:[34.9,11.6],o:[[28.3,9.7],[31.2,11.6],[34.1,11.6],[36.2,10],[31.5,3.8]],
+  ball:[[30.5,12.2],[32.3,4],[30,8.6]],run:null,
+  d0:'The keeper saves a shot and the ball comes back out. Oulu get to it first.',
+  a:'The keeper pushes the ball back into play. KuPS have two players close to it and Oulu have four. No KuPS player follows the shot in.',
+  z:'Against Šibenik he follows a header in, gets to the loose ball before the defenders and equalises in added time.'}
+];
+const NS=(n,a,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;return e},pt=$('pitch');
+let mi=0,raf=0,p2=null,p2ok=false,want=null;
+const X=x=>(x-2)*10,Y=y=>y*10+18,xy=q=>[X(q[0]),Y(q[1])];
+const along=(q,t)=>{if(q.length<2)return q[0];const u=Math.min(1,t)*(q.length-1),i=Math.min(q.length-2,Math.floor(u)),k=u-i;return [0,1].map(d=>q[i][d]+(q[i+1][d]-q[i][d])*k)};
+function draw(){cancelAnimationFrame(raf);const m=M[mi],B=m.ball,R=m.run||[m.r];
+ pt.replaceChildren();const L={fill:'none',stroke:'#73806a','stroke-width':2.5};
+ pt.append(NS('rect',{x:X(0),y:Y(0),width:680,height:400,...L}),NS('rect',{x:X(13.84),y:Y(0),width:403.2,height:165,...L}),NS('rect',{x:X(24.84),y:Y(0),width:183.2,height:55,...L}),NS('rect',{x:X(30.34),y:3,width:73.2,height:15,...L,stroke:'#fff'}),NS('path',{d:`M${X(26.69)} ${Y(16.5)}A91.5 91.5 0 0 0 ${X(41.31)} ${Y(16.5)}`,...L}));
+ const line=(q,c,d)=>q.length>1&&pt.append(NS('polyline',{points:q.map(a=>xy(a).join()).join(' '),fill:'none',stroke:c,'stroke-width':3.5,'stroke-linejoin':'round','stroke-dasharray':d,opacity:.8}));
+ line(B,'#fff','2 8');line(R,'#ffdf1b','none');
+ m.o.forEach(q=>{const [cx,cy]=xy(q);pt.append(NS('circle',{cx,cy,r:8.5,fill:'#26301f',stroke:'#a9c4ff','stroke-width':3.5}))});
+ const same=q=>m.run&&m.run[0].join()===q.join();
+ [...m.k,m.r].filter(q=>!same(q)).forEach(q=>{const [cx,cy]=xy(q);pt.append(NS('circle',{cx,cy,r:10,fill:'#ffdf1b'}))});
+ const a=NS('circle',{r:10,fill:'#ffdf1b'}),b=NS('circle',{r:6.5,fill:'#fff',stroke:'#14140f','stroke-width':2.5});
+ if(m.run)pt.append(a);pt.append(b);
+ const put=t=>{const [x,y]=xy(along(R,t)),[u,v]=xy(along(B,t));a.setAttribute('cx',x);a.setAttribute('cy',y);b.setAttribute('cx',u);b.setAttribute('cy',v)};
+ $('bd').textContent=m.d0;
+ if(still.matches)return put(1);put(0);let z;const go=q=>{z??=q;const t=(q-z-700)/1900;put(Math.max(0,t));if(t<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)}
+function moment(i){mi=i;want=null;const m=M[i];[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('s0').textContent=m.a;$('s1').textContent=m.z;
+ if(p2ok)p2.stopVideo();$('vp').hidden=false;$('vp').style.zIndex=1;$('vp').style.background='#000';for(const w of ['w0','w1'])$(w).setAttribute('aria-pressed',false);$('vc').textContent='';draw()}
+function watch(k){const m=M[mi],c=C[m.c];want=k?{v:c.v,s:m.cs}:{v:m.v,s:m.s};$('w0').setAttribute('aria-pressed',!k);$('w1').setAttribute('aria-pressed',!!k);
+ $('vc').textContent=k?c.t+'. '+c.m+'.':`KuPS in yellow. ${m.w}, 1 November 2026.`;$('vp').hidden=true;if(!k)draw();
+ if(ready&&phase!=='idle'){clear();phase='idle';p.pauseVideo();$('play').textContent='Play';card(C[cur].g,C[cur].t,C[cur].n,'Play this clip')}
+ const go=()=>p2.loadVideoById({videoId:want.v,startSeconds:want.s[0]});
+ if(p2ok)return go();if(p2)return;
+ if(!window.YT?.Player){$('vp').hidden=false;$('vp').textContent='YouTube did not load. Your network may block it.';return}
+ p2=new YT.Player('yt2',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{onReady:()=>{p2ok=true;if(want)go()},onError:()=>{$('vp').hidden=false;$('vp').textContent='This video cannot play here.'}}})}
+setInterval(()=>{if(want&&p2ok&&p2.getPlayerState()===1&&p2.getVideoData?.()?.video_id===want.v&&p2.getCurrentTime()>=want.s[1]&&p2.getCurrentTime()<want.s[1]+2)p2.pauseVideo()},120);
+M.forEach((m,i)=>{const b=document.createElement('button'),s=document.createElement('small');b.textContent=m.b;s.textContent=m.w;b.append(s);b.onclick=()=>moment(i);$('tabs').append(b)});
+$('v0').onclick=draw;$('w0').onclick=()=>watch(0);$('w1').onclick=()=>watch(1);moment(0);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();draw()}},{threshold:.5}).observe(pt);
+const _s=start;start=i=>{if(p2ok)p2.pauseVideo();_s(i)};
+window.nd=()=>({mi,p2ok,st:p2ok&&p2.getPlayerState(),t:p2ok&&p2.getCurrentTime(),v:p2ok&&p2.getVideoData().video_id});
+
+/* Goals over 30 games: former strikers = goals / games * 30. */
+const OLD=[['Parzyszek',15,52],['Luyeye-Lutumba',22,127],['Engvall, 2026',5,41]].map(([n,g,m])=>[n,g/m*30]),NOW=4/1896*90;
+function sum(){const m=+$('mi').value,g=+$('gi').value,n=30*m/90,v=n*g,need=OLD[2][1]/n;$('mo').textContent=m;$('go2').textContent=g.toFixed(2);
+ const R=[['Antunović',v],...OLD],top=Math.max(12,v);$('rows').replaceChildren(...R.map(([a,x],i)=>{const d=document.createElement('div'),l=document.createElement('span'),w=document.createElement('div'),b=document.createElement('i'),k=document.createElement('span');d.className='row'+(i?'':' me');l.textContent=a;b.style.width=x/top*100+'%';w.append(b);k.textContent=x.toFixed(1);d.append(l,w,k);return d}));
+ const b=document.createElement('b');b.textContent=v>=OLD[2][1]?`Yes, he would match Engvall with ${v.toFixed(1)} goals.`:`No, not at this rate: ${v.toFixed(1)} goals.`;
+ $('ans').replaceChildren(b,` With ${m} minutes a game he needs ${need.toFixed(2)} goals per 90 to match Engvall. His senior rate so far is ${NOW.toFixed(2)}.`)}
+$('mi').oninput=$('gi').oninput=sum;sum();
+
+window.dbg=()=>({cur,part,phase,t:p?.getCurrentTime?.(),st:p?.getPlayerState?.(),r:p?.getPlaybackRate?.(),v:p?.getVideoData?.().video_id});
+}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
