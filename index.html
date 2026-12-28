@@ -211,13 +211,16 @@ C.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('aria-
 function label(i){cur=i;const c=C[i];$('t').textContent=c.t;$('n').textContent=c.n;$('m').textContent=c.m;$('src').href=`https://www.youtube.com/watch?v=${c.v}&t=${c.s[0][0]}s`;
  C.forEach((x,j)=>{x.b.setAttribute('aria-current',j===i);x.fill.style.width=order.indexOf(j)<order.indexOf(i)?'100%':'0'})}
 function card(a,b,c,btn){$('c1').textContent=a;$('c2').textContent=b;$('c3').textContent=c;$('go').hidden=!btn;if(btn)$('go').textContent=btn;$('card').classList.toggle('start',!!btn);$('card').hidden=false}
-function start(i){if(!ready)return;clear();phase='card';p.pauseVideo();part=0;label(i);const c=C[i];card(`${c.g}, ${order.indexOf(i)+1} of ${order.length}`,c.t,c.n);$('play').textContent='Pause';
+function start(i){if(!ready)return;runs++;clear();phase='card';p.pauseVideo();part=0;label(i);const c=C[i];card(`${c.g}, ${order.indexOf(i)+1} of ${order.length}`,c.t,c.n);$('play').textContent='Pause';
  history.replaceState(null,'','#clip-'+(i+1));
  later(()=>{phase='load';p.loadVideoById({videoId:c.v,startSeconds:c.s[0][0]});later(()=>{if(phase==='load'){phase='play';$('card').hidden=true}},4000)},1700)}
 function step(d){const n=order.indexOf(cur)+d;if(n<0)return start(order[0]);if(n>=order.length)return end();start(order[n])}
 function end(){clear();phase='idle';p.pauseVideo();C[cur].fill.style.width='100%';card('End of clips',order.length===C.length?'That was all ten clips':'Those were his six goals','Choose any clip below to see it again.','Play again');$('play').textContent='Play'}
 function toggle(){if(!ready)return;if(phase==='idle')return start(order.includes(cur)&&$('c1').textContent!=='End of clips'?cur:order[0]);if(phase!=='play')return;p.getPlayerState()===2?p.playVideo():p.pauseVideo()}
-setInterval(()=>{if(phase!=='play'||p.getPlayerState()!==1||p.getVideoData?.()?.video_id!==C[cur].v)return;const c=C[cur],[a,b]=c.s[part],t=p.getCurrentTime();
+/* Adverts can report themselves as normal playback, with their own time from 0. Only trust the time once it has jumped into the clip. */
+const gate=()=>{let ok=false,q=null,w=0,key='';return (k,t,a,b,now)=>{if(k!==key){key=k;ok=false;q=null}
+ const jump=q===null||t<q-.5||t-q>(now-w)/1000+.6;q=t;w=now;if(t<a-1.5)ok=false;else if(jump)ok=t<b+3;return ok}},g1=gate(),g2=gate();let runs=0;
+setInterval(()=>{if(phase!=='play'||p.getPlayerState()!==1||p.getVideoData?.()?.video_id!==C[cur].v)return;const c=C[cur],[a,b]=c.s[part],t=p.getCurrentTime();if(!g1(runs+'.'+part,t,a,b,Date.now()))return;
  let done=0;for(let j=0;j<part;j++)done+=c.s[j][1]-c.s[j][0];c.fill.style.width=Math.max(0,Math.min(100,(done+t-a)/c.len*100))+'%';
  if(t>=b&&t<b+3){if(part<c.s.length-1){part++;p.seekTo(c.s[part][0],true)}else step(1)}},120);
 function filter(g){order=C.map((_,i)=>i).filter(i=>!g||C[i].goal);$('all').setAttribute('aria-pressed',!g);$('goals').setAttribute('aria-pressed',g);
@@ -281,7 +284,7 @@ function watch(k){const m=M[mi],c=C[m.c];want=k?{v:c.v,s:m.cs}:{v:m.v,s:m.s};$('
  if(p2ok)return go();if(p2)return;
  if(!window.YT?.Player){$('vp').hidden=false;$('vp').textContent='YouTube did not load. Your network may block it.';return}
  p2=new YT.Player('yt2',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{onReady:()=>{p2ok=true;if(want)go()},onError:()=>{$('vp').hidden=false;$('vp').textContent='This video cannot play here.'}}})}
-setInterval(()=>{if(want&&p2ok&&p2.getPlayerState()===1&&p2.getVideoData?.()?.video_id===want.v&&p2.getCurrentTime()>=want.s[1]&&p2.getCurrentTime()<want.s[1]+2)p2.pauseVideo()},120);
+setInterval(()=>{if(want&&p2ok&&p2.getPlayerState()===1&&p2.getVideoData?.()?.video_id===want.v&&g2(want.v+want.s,p2.getCurrentTime(),want.s[0],want.s[1],Date.now())&&p2.getCurrentTime()>=want.s[1]&&p2.getCurrentTime()<want.s[1]+2)p2.pauseVideo()},120);
 M.forEach((m,i)=>{const b=document.createElement('button'),s=document.createElement('small');b.textContent=m.b;s.textContent=m.w;b.append(s);b.onclick=()=>moment(i);$('tabs').append(b)});
 $('v0').onclick=draw;$('w0').onclick=()=>watch(0);$('w1').onclick=()=>watch(1);moment(0);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();draw()}},{threshold:.5}).observe(pt);
